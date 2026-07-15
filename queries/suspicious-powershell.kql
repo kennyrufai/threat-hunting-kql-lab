@@ -1,0 +1,11 @@
+DeviceProcessEvents
+
+| where FileName =~ "powershell.exe"
+
+| where ProcessCommandLine contains "EncodedCommand"
+
+| project
+Timestamp,
+DeviceName,
+AccountName,
+ProcessCommandLine
