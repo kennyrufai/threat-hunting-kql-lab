@@ -1,0 +1,8 @@
+SecurityEvent
+
+| where EventID == 4625
+
+| summarize Attempts=count()
+by Account, IpAddress
+
+| where Attempts > 10
